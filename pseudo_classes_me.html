@@ -1,0 +1,515 @@
+Here is the complete, self-contained HTML file. You can save this code as pseudo-classes-simplified.html and open it directly in any web browser to explore the interactive demos.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Pseudo-Classes — Simplified Cheat Sheet</title>
+  <style>
+    /* ========================================================
+       Global Styles & Layout
+       ======================================================== */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --accent: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* Category Cards */
+    .category-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .category-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      color: #0f172a;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    /* Topic Grid */
+    .topic-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .topic-item {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .selector-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meaning-tag {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .topic-item p {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    /* Demo Sandbox Boxes */
+    .demo-sandbox {
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .demo-sandbox small {
+      display: block;
+      width: 100%;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    /* ========================================================
+       Interactive Demo CSS Rules
+       ======================================================== */
+
+    /* 1. Mouse / User Actions */
+    .btn-hover-demo {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-hover-demo:hover {
+      background: var(--success);
+    }
+    .btn-hover-demo:active {
+      transform: scale(0.92);
+      background: #15803d;
+    }
+
+    .demo-anchor:link { color: #2563eb; }
+    .demo-anchor:visited { color: #7c3aed; }
+    .demo-anchor:hover { text-decoration: underline; color: #059669; }
+    .demo-anchor:active { color: #ea580c; }
+
+    /* 2. Form Inputs */
+    .input-demo {
+      padding: 8px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .input-demo:focus {
+      border-color: var(--primary);
+      background-color: #eff6ff;
+    }
+    .input-demo:disabled {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Required + Valid / Invalid */
+    .validate-demo {
+      padding: 8px 12px;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .validate-demo:required {
+      border-left: 6px solid var(--accent);
+    }
+    .validate-demo:valid {
+      border-color: var(--success);
+      background-color: #f0fdf4;
+    }
+    .validate-demo:invalid:not(:placeholder-shown) {
+      border-color: var(--danger);
+      background-color: #fef2f2;
+    }
+
+    /* Checked */
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    input[type="checkbox"]:checked + span {
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* 3. Structural Pseudo-Classes */
+    .tree-list {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+    .tree-list li {
+      background: #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .tree-list li:first-child {
+      background: #bbf7d0;
+      color: #166534;
+      font-weight: bold;
+    }
+    .tree-list li:last-child {
+      background: #fecaca;
+      color: #991b1b;
+      font-weight: bold;
+    }
+    .tree-list li:nth-child(3) {
+      text-decoration: underline;
+      border: 2px solid var(--primary);
+    }
+
+    /* Empty Box */
+    .empty-demo-box {
+      min-width: 90px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e2e8f0;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .empty-demo-box:empty {
+      background-color: #fee2e2;
+      border: 2px dashed var(--danger);
+    }
+    .empty-demo-box:empty::after {
+      content: "(empty)";
+      color: var(--danger);
+      font-size: 0.75rem;
+    }
+
+    /* 4. Logic & Anchor Target */
+    .tag-container {
+      display: flex;
+      gap: 8px;
+    }
+    .tag-item {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .tag-item:not(.special-tag) {
+      background-color: #cbd5e1;
+      color: #334155;
+    }
+    .tag-item.special-tag {
+      background-color: #fde047;
+      color: #854d0e;
+    }
+
+    /* Target Box */
+    .target-box {
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    .target-box:target {
+      background: #fef08a;
+      border-color: #eab308;
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>CSS Pseudo-Classes Simplified</h1>
+      <p>Quick, intuitive reference organized into 4 practical categories with live demos.</p>
+    </header>
+
+    <!-- ==========================================
+         CATEGORY 1: User Actions & Mouse States
+         ========================================== -->
+    <section class="category-card">
+      <h2>🖱️ 1. Mouse & User Actions</h2>
+      <div class="topic-list">
+
+        <!-- :hover & :active -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:hover &amp; :active</span>
+            <span class="meaning-tag">Hovering &amp; Clicking</span>
+          </div>
+          <p><strong>:hover</strong> triggers when the mouse is over an element. <strong>:active</strong> triggers at the exact split-second the element is clicked down.</p>
+          <div class="demo-sandbox">
+            <small>Try it: Hover over the button, then click and hold.</small>
+            <button type="button" class="btn-hover-demo">Hover &amp; Click Me</button>
+          </div>
+        </div>
+
+        <!-- :link & :visited -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:link &amp; :visited</span>
+            <span class="meaning-tag">Link History</span>
+          </div>
+          <p><strong>:link</strong> styles unvisited hyperlinks. <strong>:visited</strong> styles links the user has already opened.</p>
+          <div class="demo-sandbox">
+            <small>Try it: Unvisited vs visited state.</small>
+            <a class="demo-anchor" href="https://example.com" target="_blank">Visit Example Website</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CATEGORY 2: Forms & Input Field States
+         ========================================== -->
+    <section class="category-card">
+      <h2>📝 2. Forms &amp; Input Fields</h2>
+      <div class="topic-list">
+
+        <!-- :focus -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:focus</span>
+            <span class="meaning-tag">Ready to Type</span>
+          </div>
+          <p>Styles an input field when you click into it or tab onto it with your keyboard.</p>
+          <div class="demo-sandbox">
+            <small>Try it: Click inside the field to see the highlight.</small>
+            <input type="text" class="input-demo" placeholder="Click here to type...">
+          </div>
+        </div>
+
+        <!-- :checked -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:checked</span>
+            <span class="meaning-tag">Selected Checkbox/Radio</span>
+          </div>
+          <p>Triggers when a checkbox or radio button is actively toggled on.</p>
+          <div class="demo-sandbox">
+            <small>Try it: Toggle the checkbox.</small>
+            <label class="checkbox-label">
+              <input type="checkbox" checked>
+              <span>Toggle this option</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- :enabled & :disabled -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:enabled &amp; :disabled</span>
+            <span class="meaning-tag">Interactive vs. Blocked</span>
+          </div>
+          <p><strong>:enabled</strong> applies to usable inputs. <strong>:disabled</strong> styles locked, non-editable inputs.</p>
+          <div class="demo-sandbox">
+            <small>Active input vs. blocked input:</small>
+            <input type="text" class="input-demo" placeholder="Enabled box">
+            <input type="text" class="input-demo" placeholder="Disabled box" disabled>
+          </div>
+        </div>
+
+        <!-- :required, :valid & :invalid -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:required, :valid, :invalid</span>
+            <span class="meaning-tag">Form Validation</span>
+          </div>
+          <p><strong>:required</strong> highlights mandatory fields. <strong>:valid</strong> and <strong>:invalid</strong> provide visual feedback based on format matching (e.g. valid email).</p>
+          <div class="demo-sandbox">
+            <small>Try it: Type a valid email (e.g., student@test.com):</small>
+            <input type="email" class="validate-demo" placeholder="name@email.com" required>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CATEGORY 3: Page Tree & Positioning
+         ========================================== -->
+    <section class="category-card">
+      <h2>🌳 3. Position &amp; Structure</h2>
+      <div class="topic-list">
+
+        <!-- :first-child, :last-child, :nth-child -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:first-child, :last-child, :nth-child(n)</span>
+            <span class="meaning-tag">Order inside Parent</span>
+          </div>
+          <p>Selects elements based on their numeric sequence inside their parent container (e.g., first item, last item, or odd/even patterns).</p>
+          <div class="demo-sandbox">
+            <small>First is green, last is red, 3rd is underlined:</small>
+            <ul class="tree-list">
+              <li>Item 1 (first)</li>
+              <li>Item 2</li>
+              <li>Item 3 (3rd)</li>
+              <li>Item 4</li>
+              <li>Item 5 (last)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- :empty -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:empty</span>
+            <span class="meaning-tag">The Ghost Box</span>
+          </div>
+          <p>Targets elements that have zero content (no text, no child tags, no white spaces).</p>
+          <div class="demo-sandbox">
+            <small>Second box has nothing inside it:</small>
+            <div class="empty-demo-box">Content</div>
+            <div class="empty-demo-box"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CATEGORY 4: Logic & Anchor Target
+         ========================================== -->
+    <section class="category-card">
+      <h2>⚙️ 4. Logic &amp; Target Links</h2>
+      <div class="topic-list">
+
+        <!-- :not() -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:not(selector)</span>
+            <span class="meaning-tag">The Exception Filter</span>
+          </div>
+          <p>Selects all elements <em>except</em> the ones matching the selector placed inside parentheses.</p>
+          <div class="demo-sandbox">
+            <small>Gray tags match <code>:not(.special-tag)</code>; yellow has class <code>.special-tag</code>:</small>
+            <div class="tag-container">
+              <span class="tag-item">HTML</span>
+              <span class="tag-item special-tag">CSS</span>
+              <span class="tag-item">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- :target -->
+        <div class="topic-item">
+          <div class="topic-header">
+            <span class="selector-badge">:target</span>
+            <span class="meaning-tag">URL Hash Highlight</span>
+          </div>
+          <p>Applies styles to an element when its <code>id</code> matches the URL anchor (e.g. <code>#card-demo</code>).</p>
+          <div class="demo-sandbox">
+            <small>Click to activate the matching box:</small>
+            <a href="#card-demo" class="demo-anchor">Jump to Target Box</a>
+            <div id="card-demo" class="target-box">
+              Target Box (Highlights when the link above is clicked)
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>

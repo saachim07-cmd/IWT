@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form action="/submit" method="post">
+        <label for="username">Enter username</label>
+        <br>
+        <input type="text" name="username" value="Pratyaksh">
+        <br>
+        <label for="passkey">Enter passkey</label>
+        <br>
+        <input type="password" name="passkey">
+        <br><br>
+        <fieldset>
+        <legend>Select gender</legend>
+        <br>
+        male<input type="radio" name="gender">
+        female<input type="radio" name="gender">
+        transgender<input type="radio" name="gender">
+        </fieldset>
+        <br><br>
+        <select size="3">
+            <optgroup label="left_section">
+                <option>Harveer</option>
+                <option>Pratyaksh</option>
+            </optgroup>
+            <optgroup label="right_section">
+                <option>Rishabh</option>
+                <option>Viren</option>
+            </optgroup>
+        </select>
+        <br><br>
+
+        <textarea rows="1" cols="25" disabled style="resize: none;">Thee shall not etch there!</textarea>
+        <br><br>
+        <input type="number" value="19">
+        <br><br>
+        <input type="hidden"></input>
+        <label for="file">Upload you pfp</label>
+        <br>
+        <input type="file" name="file" id="profile-pic" accept=".jpg,.jpeg,.png">
+        <br><br>
+
+
+
+    </form>
+</body>
+
+</html>

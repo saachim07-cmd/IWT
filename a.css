@@ -1,0 +1,18 @@
+
+        h1{
+            font-family: sans-serif;
+        }
+        h1:hover{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: aquamarine;
+            border: 5px solid green;
+        }
+        body{
+            background-color: rgba(57, 12, 235, 0.8);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url(Himachal.jpeg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            color: yellow;
+        }
